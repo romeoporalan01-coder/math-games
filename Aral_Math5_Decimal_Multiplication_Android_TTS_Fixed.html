@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aral Math 5 | Decimal Multiplication Team Challenge</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--cyan:#06b6d4;--gold:#f59e0b;--green:#16a34a;--red:#dc2626;--bg:#f1f5f9;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e0f2fe,#eef2ff);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#172554,#1d4ed8);color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(24px,4vw,36px)}header p{margin:8px 0 0;color:#dbeafe}
+.wrap{max-width:1000px;margin:22px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:0;border-radius:12px;padding:12px 18px;font-weight:bold;background:#dbeafe;color:#1e3a8a;cursor:pointer}.tab.active{background:var(--blue);color:white}
+.panel{background:white;border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 8px 25px #1e3a8a16;margin-bottom:18px}
+h2{color:#1e3a8a;margin-top:0}h3{color:#1d4ed8;margin-bottom:6px}.lesson p,.lesson li{line-height:1.65}
+.callout{background:#eff6ff;border-left:5px solid var(--blue);padding:12px 15px;border-radius:10px;margin:12px 0}
+.example{background:#f8fafc;border:1px solid #cbd5e1;padding:14px;border-radius:12px;margin:10px 0;font-size:1.04rem}
+.reader{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.reader button,.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}.reader button.secondary,.btn.secondary{background:#475569}.reader button:disabled{opacity:.5;cursor:not-allowed}
+.readtext{line-height:2.15;font-size:1.08rem;overflow-wrap:anywhere;scroll-margin:20px}
+.readtext span{padding:2px 1px;border-radius:5px;transition:background .12s}
+.readtext span.active{background:#fde047;color:#111827;box-shadow:0 0 0 2px #f59e0b}
+.reader{align-items:center}
+.reader button,.btn{min-height:46px;touch-action:manipulation}
+.reader select,.reader input{min-height:44px;border:1px solid #cbd5e1;border-radius:9px;padding:8px;font-size:16px}
+.reader .reader-status{width:100%;font-size:.9rem;color:#475569}
+@media(max-width:560px){
+ body{font-size:16px}.wrap{padding:0 10px;margin:12px auto}
+ .panel{padding:16px;border-radius:14px}.reader{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reader button{width:100%;padding:12px 8px}.reader select{width:100%;grid-column:span 2}
+ .readtext{font-size:1.1rem;line-height:2.25}.question{font-size:22px}
+}
+.settings{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.settings label{font-weight:bold}.settings select{padding:10px;border:1px solid #cbd5e1;border-radius:9px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stat{background:#eff6ff;border-radius:10px;padding:10px 14px;font-weight:bold;color:#1e3a8a}
+.progress{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:14px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,#06b6d4,#2563eb);transition:width .2s}
+.question{font-size:clamp(20px,3vw,27px);font-weight:bold;line-height:1.4;margin:20px 0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{padding:15px;border:2px solid #cbd5e1;background:#fff;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;text-align:left}.choice:hover{border-color:var(--blue);background:#eff6ff}.choice.correct{border-color:var(--green);background:#dcfce7}.choice.wrong{border-color:var(--red);background:#fee2e2}.choice:disabled{cursor:default}
+.feedback{min-height:30px;font-weight:bold;margin:14px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.hide{display:none!important}.result{text-align:center}.result .big{font-size:48px;font-weight:900;color:#1d4ed8}.review{text-align:left;margin-top:18px}.review li{margin:10px 0;line-height:1.5}.small{font-size:.9rem;color:#64748b}
+@media(max-width:560px){.choices{grid-template-columns:1fr}.tab{flex:1}.choice{font-size:17px}}
+</style>
+</head>
+<body>
+<header><h1>🔢 ARAL MATH 5</h1><p>DECIMAL MULTIPLICATION · THREE-PLAYER CHALLENGE</p></header>
+<main class="wrap">
+<div class="tabs">
+<button class="tab active" id="lessonTab" onclick="showPage('lesson')">📘 Brief Lesson</button>
+<button class="tab" id="gameTab" onclick="showPage('game')">🎮 Play Game</button>
+</div>
+
+<section id="lessonPage" class="panel lesson">
+<h2>📘 Brief Lesson: Multiplying Decimal Numbers</h2>
+<p><b>Learning targets:</b> Multiply decimal numbers, explain where the decimal point belongs, and estimate a product by rounding each factor to the nearest whole number.</p>
+<div class="callout"><b>Remember:</b> Factors are the numbers being multiplied. The product is the answer. Decimal places are the digits to the right of the decimal point.</div>
+<h3>1. Multiply first as whole numbers</h3>
+<p>Temporarily ignore the decimal points. Multiply the digits as if the factors were whole numbers.</p>
+<div class="example"><b>Example: 7.2 × 1.3</b><br>72 × 13 = 936</div>
+<h3>2. Count all decimal places</h3>
+<p>Count the decimal places in both factors. In 7.2 there is 1 decimal place. In 1.3 there is also 1. Add them: 1 + 1 = 2 decimal places.</p>
+<h3>3. Restore the decimal point</h3>
+<p>Starting from the right of 936, move the decimal point two places to the left.</p>
+<div class="example"><b>936 → 9.36</b><br>Therefore, <b>7.2 × 1.3 = 9.36</b>.</div>
+<h3>Another example</h3>
+<div class="example"><b>4.2 × 1.5</b><br>42 × 15 = 630<br>There are 2 decimal places in all.<br>630 → 6.30 = <b>6.3</b></div>
+<h3>4. Estimate by rounding to the nearest whole number</h3>
+<p>Round each factor first, then multiply the rounded numbers.</p>
+<div class="example"><b>3.4 × 2.1</b><br>3.4 ≈ 3 and 2.1 ≈ 2<br>Estimated product: 3 × 2 = <b>6</b><br>Exact product: 3.4 × 2.1 = <b>7.14</b></div>
+<h3>5. Try a real-life problem</h3>
+<p>A ribbon is 2.4 meters long. A model needs 1.5 times that length. Multiply 2.4 × 1.5 = 3.60. The model needs <b>3.6 meters</b> of ribbon.</p>
+<div class="callout"><b>Quick rule:</b> Multiply as whole numbers → count all decimal places in the factors → place the decimal point in the product from right to left.</div>
+<h3>Listen to the lesson</h3>
+<p class="small">Press Play to hear the lesson. The reader highlights each word as it is spoken (speech support depends on your browser).</p>
+<div class="reader"><button onclick="readLesson()">▶ Play lesson</button><button class="secondary" onclick="pauseReader()">⏸ Pause</button><button class="secondary" onclick="stopReader()">■ Stop</button></div>
+<div id="readtext" class="readtext" style="margin-top:12px"></div>
+<div class="actions" style="margin-top:20px"><button class="btn" onclick="showPage('game')">Start the Game →</button></div>
+</section>
+
+<section id="gamePage" class="panel hide">
+<h2>🏆 Three-Player Decimal Multiplication Challenge</h2>
+<p>Three players or teams take turns answering 20 questions. Each correct answer earns 1 point for the player whose turn it is. The next player takes over automatically after every question.</p>
+<div class="settings">
+<label>Player 1: <input id="p1name" value="Player 1" maxlength="18" style="padding:9px;width:120px;border:1px solid #cbd5e1;border-radius:8px"></label><label>Player 2: <input id="p2name" value="Player 2" maxlength="18" style="padding:9px;width:120px;border:1px solid #cbd5e1;border-radius:8px"></label><label>Player 3: <input id="p3name" value="Player 3" maxlength="18" style="padding:9px;width:120px;border:1px solid #cbd5e1;border-radius:8px"></label><label for="timerSelect">Time per question:</label>
+<select id="timerSelect"><option value="30">30 seconds</option><option value="60">60 seconds</option></select>
+<label><input type="checkbox" id="shuffle" checked> Shuffle questions</label>
+<button class="btn" id="startBtn" onclick="startGame()">Start / Restart</button>
+</div>
+<div id="gameArea" class="hide">
+<div class="stats"><div class="stat">Question: <span id="qnum">1</span>/20</div><div class="stat">Score: <span id="score">0</span></div><div class="stat">Time: <span id="time">30</span>s</div></div>
+<div class="stats" id="playerScores"></div><div class="progress"><div id="progressBar"></div></div>
+<div class="callout" id="turnBanner"><b>Now playing:</b> Player 1</div><div class="question" id="question"></div>
+<div class="choices" id="choices"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="btn secondary" onclick="skipQuestion()">Skip question</button></div>
+</div>
+<div id="resultArea" class="result hide"></div>
+</section>
+<footer class="small" style="text-align:center;padding:8px 0 24px">ARAL MATH 5 · Learn, practice, and check your work!</footer>
+</main>
+<script>
+
+
+// Android-friendly speech reader. It speaks short chunks instead of one long
+// utterance, because some Android speech engines stop on long utterances.
+const lessonText = document.getElementById('readtext');
+const lessonSource = document.querySelector('#lessonPage').cloneNode(true);
+lessonSource.querySelectorAll('.reader,.actions,#readtext').forEach(el=>el.remove());
+const lessonPlainText = (lessonSource.textContent || '').replace(/\s+/g,' ').trim();
+
+let readerWords = [];
+let readerChunks = [];
+let chunkIndex = 0;
+let activeUtterance = null;
+let readerState = 'stopped';
+let fallbackTimer = null;
+let fallbackWord = 0;
+let selectedVoice = null;
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+function buildHighlightedText() {
+  readerWords = lessonPlainText.match(/\S+/g) || [];
+  lessonText.innerHTML = readerWords.map((word, i) =>
+    `<span data-word="${i}">${escapeHtml(word)}</span>`
+  ).join(' ');
+}
+function readerStatus(message) {
+  const el = document.getElementById('readerStatus');
+  if (el) el.textContent = message;
+}
+function clearWordHighlight() {
+  lessonText.querySelectorAll('.active').forEach(el => el.classList.remove('active'));
+}
+function highlightWord(index) {
+  const el = lessonText.querySelector(`[data-word="${index}"]`);
+  if (!el) return;
+  clearWordHighlight();
+  el.classList.add('active');
+  el.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+function loadDeviceVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const select = document.getElementById('voiceSelect');
+  if (!select) return;
+  const voices = window.speechSynthesis.getVoices();
+  const prior = select.value;
+  select.innerHTML = '<option value="">Automatic device voice</option>';
+  voices.forEach((voice, i) => {
+    const option = document.createElement('option');
+    option.value = String(i);
+    option.textContent = voice.name + ' (' + voice.lang + ')';
+    select.appendChild(option);
+  });
+  if ([...select.options].some(o => o.value === prior)) select.value = prior;
+}
+if ('speechSynthesis' in window) {
+  loadDeviceVoices();
+  window.speechSynthesis.addEventListener?.('voiceschanged', loadDeviceVoices);
+}
+function makeChunks(words, size) {
+  const result = [];
+  for (let i = 0; i < words.length; i += size) {
+    result.push({text: words.slice(i, i + size).join(' '), start: i, words: words.slice(i, i + size)});
+  }
+  return result;
+}
+function readLesson() {
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    readerStatus('This browser does not provide text-to-speech. Open this game in Google Chrome and enable a text-to-speech engine in Android settings.');
+    return;
+  }
+  // Cancel any previous utterance, then wait briefly before speaking.
+  // This avoids a common Android Chrome cancel-and-speak race condition.
+  window.speechSynthesis.cancel();
+  clearInterval(fallbackTimer);
+  buildHighlightedText();
+  readerChunks = makeChunks(readerWords, 8);
+  chunkIndex = 0;
+  readerState = 'playing';
+  readerStatus('Starting lesson audio…');
+  setTimeout(() => {
+    if (readerState === 'playing') speakReaderChunk();
+  }, 180);
+}
+function speakReaderChunk() {
+  if (readerState !== 'playing') return;
+  if (chunkIndex >= readerChunks.length) {
+    readerState = 'finished';
+    activeUtterance = null;
+    clearInterval(fallbackTimer);
+    clearWordHighlight();
+    readerStatus('Lesson finished.');
+    return;
+  }
+  const chunk = readerChunks[chunkIndex];
+  const utterance = new SpeechSynthesisUtterance(chunk.text);
+  activeUtterance = utterance;
+  utterance.lang = 'en-US';
+  utterance.rate = Number(document.getElementById('speechRate').value) || 0.9;
+
+  const voiceSelect = document.getElementById('voiceSelect');
+  const voices = window.speechSynthesis.getVoices();
+  if (voiceSelect.value !== '' && voices[Number(voiceSelect.value)]) {
+    utterance.voice = voices[Number(voiceSelect.value)];
+    utterance.lang = utterance.voice.lang || 'en-US';
+  } else {
+    const englishVoice = voices.find(v => /^en(-|_)/i.test(v.lang));
+    if (englishVoice) {
+      utterance.voice = englishVoice;
+      utterance.lang = englishVoice.lang;
+    }
+  }
+
+  let boundaryWorked = false;
+  fallbackWord = 0;
+  clearInterval(fallbackTimer);
+  const interval = Math.max(280, Math.round(520 / utterance.rate));
+  fallbackTimer = setInterval(() => {
+    if (!boundaryWorked && readerState === 'playing' && fallbackWord < chunk.words.length) {
+      highlightWord(chunk.start + fallbackWord);
+      fallbackWord++;
+    }
+  }, interval);
+
+  utterance.onboundary = event => {
+    if (event.name === 'word') {
+      boundaryWorked = true;
+      const before = chunk.text.slice(0, event.charIndex);
+      const localIndex = (before.match(/\S+/g) || []).length;
+      highlightWord(chunk.start + localIndex);
+    }
+  };
+  utterance.onend = () => {
+    clearInterval(fallbackTimer);
+    if (readerState !== 'playing') return;
+    chunkIndex++;
+    speakReaderChunk();
+  };
+  utterance.onerror = event => {
+    clearInterval(fallbackTimer);
+    if (readerState === 'paused' || event.error === 'canceled' || event.error === 'interrupted') return;
+    readerState = 'stopped';
+    readerStatus('Audio could not start. Check Android Text-to-speech settings, then tap Play lesson again.');
+  };
+
+  try {
+    window.speechSynthesis.speak(utterance);
+    readerStatus('Reading lesson…');
+  } catch (error) {
+    readerState = 'stopped';
+    readerStatus('Could not start speech. Try Google Chrome and check Android Text-to-speech settings.');
+  }
+}
+function pauseReader() {
+  if (!('speechSynthesis' in window) || readerState !== 'playing') return;
+  readerState = 'paused';
+  clearInterval(fallbackTimer);
+  window.speechSynthesis.pause();
+  readerStatus('Paused. Tap Resume to continue.');
+}
+function resumeReader() {
+  if (!('speechSynthesis' in window)) return;
+  if (readerState === 'paused') {
+    readerState = 'playing';
+    window.speechSynthesis.resume();
+    readerStatus('Resuming lesson…');
+    // Restart the current short chunk if the Android engine did not resume.
+    setTimeout(() => {
+      if (readerState === 'playing' && window.speechSynthesis.paused) {
+        window.speechSynthesis.cancel();
+        speakReaderChunk();
+      }
+    }, 450);
+  } else if (readerState === 'stopped' || readerState === 'finished') {
+    readLesson();
+  }
+}
+function stopReader() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  clearInterval(fallbackTimer);
+  readerState = 'stopped';
+  activeUtterance = null;
+  chunkIndex = 0;
+  clearWordHighlight();
+  readerStatus('Stopped. Tap Play lesson to start again.');
+}
+buildHighlightedText();
+const questions=[
+['What is 1.6 × 2.3?',['3.68','36.8','0.368','368'],0,'16 × 23 = 368. There are two decimal places in all, so the product is 3.68.'],
+['How many decimal places are in 5.08?',['One','Two','Three','Zero'],1,'The digits 0 and 8 are two places after the decimal point.'],
+['What is 2.4 × 1.6?',['38.4','3.84','0.384','384'],1,'24 × 16 = 384. Restore two decimal places: 3.84.'],
+['What is 0.7 × 0.5?',['3.5','0.35','0.035','35'],1,'7 × 5 = 35. There are two decimal places in all: 0.35.'],
+['How many total decimal places are in 1.25 × 0.4?',['One','Two','Three','Four'],2,'1.25 has two places and 0.4 has one. Total: three.'],
+['What is 3.6 × 1.2?',['43.2','4.32','0.432','432'],1,'36 × 12 = 432. Restore two decimal places: 4.32.'],
+['What is 2.35 × 2?',['4.7','47','0.47','470'],0,'235 × 2 = 470. There are two decimal places in the factors, so 4.70 = 4.7.'],
+['What is 1.4 × 0.3?',['4.2','0.42','0.042','42'],1,'14 × 3 = 42. Restore two decimal places: 0.42.'],
+['Round 6.7 to the nearest whole number.',['6','7','8','6.7'],1,'The tenths digit is 7, so round up to 7.'],
+['Round 8.2 to the nearest whole number.',['8','9','7','8.2'],0,'The tenths digit is 2, so keep the whole number 8.'],
+['Estimate 6.7 × 2.2 by rounding both factors.',['12','14','16','18'],1,'6.7 rounds to 7 and 2.2 rounds to 2. Then 7 × 2 = 14.'],
+['Estimate 3.2 × 4.6 by rounding both factors.',['12','14','15','16'],1,'3.2 rounds to 3 and 4.6 rounds to 5. Then 3 × 5 = 15.'],
+['What is the exact product of 3.2 × 4.6?',['14.72','1.472','147.2','1472'],0,'32 × 46 = 1472. Restore two decimal places: 14.72.'],
+['What is 5.4 × 1.5?',['8.1','81','0.81','810'],0,'54 × 15 = 810. Restore two decimal places: 8.10 = 8.1.'],
+['Which is the whole-number multiplication for 2.08 × 1.3?',['208 × 13','20 × 13','208 × 1.3','2 × 13'],0,'Ignore the decimal points temporarily: 208 × 13.'],
+['What is 2.08 × 1.3?',['27.04','2.704','0.2704','270.4'],1,'208 × 13 = 2704. There are three decimal places in all, so 2.704.'],
+['A notebook costs ₱12.5. What is the cost of 3 notebooks?',['₱3.75','₱37.5','₱375','₱15.5'],1,'12.5 × 3 = 37.5. The total cost is ₱37.50.'],
+['A rope is 1.8 meters long. What is the length of 2.5 such ropes?',['4.5 m','45 m','0.45 m','3.5 m'],0,'1.8 × 2.5 = 4.50, so the total length is 4.5 meters.'],
+['Why do we count the decimal places in both factors?',['To add the factors','To know where to place the decimal point in the product','To round to tens','To remove digits'],1,'The total number of decimal places tells us how many places to move left in the product.'],
+['Which statement is correct for 4.2 × 1.3?',['The product is 54.6','The product is 5.46','The product is 0.546','The product is 546'],1,'42 × 13 = 546. Restore two decimal places: 5.46.']
+]
+let deck=[],index=0,score=0,remaining=30,tick=null,locked=false,answers=[],players=[],playerScores=[0,0,0];
+function startGame(){
+ clearInterval(tick);
+ players=[document.getElementById('p1name').value.trim()||'Player 1',document.getElementById('p2name').value.trim()||'Player 2',document.getElementById('p3name').value.trim()||'Player 3'];
+ playerScores=[0,0,0];deck=questions.map((q,i)=>({q,i}));
+ if(document.getElementById('shuffle').checked)deck.sort(()=>Math.random()-.5);
+ index=0;score=0;answers=[];
+ document.getElementById('score').textContent=score;
+ document.getElementById('resultArea').classList.add('hide');
+ document.getElementById('gameArea').classList.remove('hide');
+ renderPlayerScores();loadQuestion();
+}
+function renderPlayerScores(){
+ document.getElementById('playerScores').innerHTML=players.map((p,i)=>`<div class="stat">${esc(p)}: <span>${playerScores[i]}</span> pt</div>`).join('');
+}
+function loadQuestion(){
+ clearInterval(tick);
+ if(index>=deck.length){finishGame();return}
+ locked=false;remaining=Number(document.getElementById('timerSelect').value);
+ const playerIndex=index%3;
+ document.getElementById('qnum').textContent=index+1;
+ document.getElementById('time').textContent=remaining;
+ document.getElementById('progressBar').style.width=(index/deck.length*100)+'%';
+ document.getElementById('feedback').textContent='';
+ document.getElementById('turnBanner').innerHTML='<b>Now playing:</b> '+esc(players[playerIndex])+' <span class="small">(Player '+(playerIndex+1)+' of 3)</span>';
+ const q=deck[index].q;document.getElementById('question').textContent=q[0];
+ const c=document.getElementById('choices');c.innerHTML='';
+ q[1].forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(i);c.appendChild(b)});
+ tick=setInterval(()=>{remaining--;document.getElementById('time').textContent=remaining;if(remaining<=0){clearInterval(tick);timeUp()}},1000);
+}
+function answer(choice){
+ if(locked)return;locked=true;clearInterval(tick);
+ const q=deck[index].q,playerIndex=index%3,correct=choice===q[2];
+ if(correct){score++;playerScores[playerIndex]++}
+ answers.push({player:players[playerIndex],q:q[0],given:q[1][choice],correct:q[1][q[2]],ok:correct,why:q[3]});
+ document.getElementById('score').textContent=score;renderPlayerScores();
+ [...document.querySelectorAll('.choice')].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('correct');else if(i===choice)b.classList.add('wrong')});
+ document.getElementById('feedback').textContent=correct?'✅ '+players[playerIndex]+' earns 1 point! '+q[3]:'❌ No point for '+players[playerIndex]+'. Correct answer: '+q[1][q[2]]+'. '+q[3];
+ setTimeout(()=>{index++;loadQuestion()},1900);
+}
+function timeUp(){
+ if(locked)return;locked=true;const q=deck[index].q,playerIndex=index%3;
+ answers.push({player:players[playerIndex],q:q[0],given:'No answer (time expired)',correct:q[1][q[2]],ok:false,why:q[3]});
+ [...document.querySelectorAll('.choice')].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('correct')});
+ document.getElementById('feedback').textContent='⏰ Time is up for '+players[playerIndex]+'. Correct answer: '+q[1][q[2]];
+ setTimeout(()=>{index++;loadQuestion()},1700);
+}
+function skipQuestion(){
+ if(locked)return;clearInterval(tick);locked=true;const q=deck[index].q,playerIndex=index%3;
+ answers.push({player:players[playerIndex],q:q[0],given:'Skipped',correct:q[1][q[2]],ok:false,why:q[3]});
+ index++;loadQuestion();
+}
+function finishGame(){
+ clearInterval(tick);document.getElementById('gameArea').classList.add('hide');
+ const pct=Math.round(score/deck.length*100),r=document.getElementById('resultArea');
+ const highest=Math.max(...playerScores),winners=players.filter((p,i)=>playerScores[i]===highest);
+ r.classList.remove('hide');
+ const ranking=players.map((p,i)=>({p,s:playerScores[i]})).sort((a,b)=>b.s-a.s);
+ r.innerHTML=`<h2>🏆 Three-Player Challenge Completed!</h2><div class="big">${score} / ${deck.length}</div><h3>${pct}% total correct answers</h3><h2>🥇 ${winners.map(esc).join(' & ') } ${winners.length>1?'tie!':'wins!'}</h2><p>Winning score: ${highest} point(s)</p><div class="panel" style="box-shadow:none;background:#eff6ff"><h3>Final Scoreboard</h3>${ranking.map((x,i)=>`<p><b>${i+1}. ${esc(x.p)}</b> — ${x.s} point(s)</p>`).join('')}</div><button class="btn" onclick="startGame()">Play Again</button><div class="review"><h3>Answer Review</h3><ol>${answers.map(a=>`<li><b>${esc(a.player)}:</b> ${esc(a.q)}<br>Your answer: ${esc(a.given)} ${a.ok?'✅':'❌'}<br>Correct answer: <b>${esc(a.correct)}</b><br><span class="small">${esc(a.why)}</span></li>`).join('')}</ol></div>`;
+ document.getElementById('progressBar').style.width='100%';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body>
+</html>
